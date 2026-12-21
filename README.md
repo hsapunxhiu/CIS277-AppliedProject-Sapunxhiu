@@ -47,16 +47,36 @@ No external libraries, subscriptions, or private credentials are required; a bui
 
 **2. Compile and run the benchmark/demo (`main.cpp`):**
 - **Mac / Linux:**
-  ```bash
-  g++ -std=c++17 -O2 main.cpp -o feed_optimizer && ./feed_optimizer
-  ```
+```bash
+g++ -std=c++17 -O2 main.cpp -o feed_optimizer && ./feed_optimizer
+```
+- **Windows (PowerShell / CMD):**
+```bash
+g++ -std=c++17 -O2 main.cpp -o feed_optimizer.exe && .\feed_optimizer.exe
+```
+
+## Sample Input & Expected Output:
+
+The MockDatabase generates 10,000 articles across 7 topics (DSA, Web Dev, AI, Databases, Cloud, Security, Systems). main.cpp simulates 200 reads where 80% target 10 viral articles (ID 1–10) and 20% target random articles (ID 11–1000). Expect the majority of reads to be cache hits, a large speedup over the ~2.00 s uncached baseline, Min-Heap outperforming full Merge Sort, and the Top 5 trending articles printed in descending view order.
+
+## Complexity, Tradeoffs, and Limitations
+
+# Complexities
+- Operation LRU Cache get / put: Time complexity of $O(1)$, Space Complexity of $O(C)$, where C is the cache capacity
+- Top-K Trending (MinHeap): Time complexity of $O(N \log K)$, Space Complexity of $O(K)$
+- Full Feed Sort (merge_sort): Time complexity of $O(N \log N)$, Space Complexity of $O(N)$
+  
+# Tradeoffs
+- Memory vs. Speed: The LRU cache trades extra RAM (storing both hash map entries and linked list nodes) for $O(1)$ lookup and eviction speed.
+- Partial vs. Full Ordering: The MinHeap is much faster than merge_sort when $K \ll N$, but it only retrieves the Top-K items rather than sorting the entire archive.
+- Merge Sort vs. In-Place Sorts: merge_sort uses $O(N)$ auxiliary memory during merging, chosen intentionally over Quick Sort to guarantee $O(N \log N)$ worst-case time and stability on ties.
+
+# Limitations:
+- In-memory only: Cache contents are lost when the program terminates and are not persisted to disk.
+- Single-threaded: Not yet thread-safe for concurrent web requests without adding mutex locks.
+- Simulated database: Uses MockDatabase with an artificial 10ms sleep rather than a live SQL/NoSQL database connection.
 
 
 
-ID,Category,Input / Setup,Expected Result,Actual Result,Pass/Fail
-TC-01,Main Workflow,Read ID 10 twice with cache capacity 5,"1st: CACHE MISS (DB Fetch), 2nd: CACHE HIT, same article",Matches expected,PASS
-TC-02,Normal Case,5 sample articles with known view counts; k = 2,"Returns ID 2 (950 views), then ID 4 (800 views)",Matches expected,PASS
-TC-03,Boundary Case,"LRU capacity 1, insert ID 1 then 2; Top-5 on 2 items","ID 1 evicted, ID 2 kept; Top-K returns 2 items",Matches expected,PASS
-TC-04,Invalid Input,Fetch IDs -99 and 99999; sort/Top-K on empty vector,Returns false safely; empty vectors stay empty,Matches expected,PASS
-TC-05,Regression / Changed Input,"Update cached ID 1, insert ID 3 (cap 2); sort tied views","Updated title kept, ID 2 evicted; newer timestamp stays first",Matches expected,PASS
-TC-06,Baseline vs Enhancement,First fetch (DB) vs second fetch (cache) for ID 5,Cache hit avoids repeat DB fetch and preserves data,Matches expected,PASS 
+
+
