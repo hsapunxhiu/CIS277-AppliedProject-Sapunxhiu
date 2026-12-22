@@ -3,9 +3,9 @@
 # Blog Feed Optimizer & LRU Cache (C++17)
 
 ## Project Overview and Chosen Pathway
-Content-heavy websites—such as online blogs, forums, and news outlets—often suffer from **database bloat and slow feed loading**. Every time a user requests a popular article or loads a "Trending" page, querying a massive database from scratch and sorting tens of thousands of entries creates severe performance bottlenecks.
+Earlier in the year I began designing a blog website for a friend of mine but was having trouble with the database aspect, where articles would be saved and how they would be loaded onto the user interface. Lots of content-heavy websites like  blogs, forums, and news outlets—often suffer from **database bloat and slow feed loading**. Every time a user requests a popular article or loads a "Trending" page, querying a massive database from scratch and sorting tens of thousands of entries creates severe performance bottlenecks. I wanted to use the concepts learned in this course to address this issue.
 
-This project takes the **applied engineering pathway** by building a local, self-contained C++17 simulation of a blog feed backend (`BlogFeedEngine`). It replaces repeated slow database lookups and unnecessary full-dataset sorts with three core data structures and algorithms implemented from scratch:
+This project takes the **applied engineering pathway.** I built a local, self-contained simulation of a blog feed backend (`BlogFeedEngine`). It replaces repeated slow database lookups and unnecessary full-dataset sorts with three core data structures and algorithms implementations:
 - An **LRU (Least Recently Used) Cache** for instant repeat article reads.
 - A **Min-Heap (Priority Queue)** to extract only the Top-K trending articles without sorting the entire database.
 - A **Stable Merge Sort** for multi-criteria feed sorting (by views, then by timestamp).
@@ -92,7 +92,7 @@ The MockDatabase generates 10,000 articles across 7 topics (DSA, Web Dev, AI, Da
 ## AI Usage & Reflection
 
 - **Tools Used and How I Used Them:**
-  I used **Gemini** as a brainstorming and coding partner throughout the project. Initially, I used it to map real-world data problems from content-heavy websites (blogs, forums, news sites) to the data structures covered in class. Once I chose the Database Bloat and Slow Feed Loading problem, I used it to help structure the project files, convert the initial Python prototype into C++17 for VS Code, and draft a starting test suite and `README.md` template.
+  I used Gemini as a brainstorming and coding partner throughout the project. Initially, I used it to map real-world data problems from content-heavy websites (blogs, forums, news sites) to the data structures covered in class. Once I chose the Database Bloat and Slow Feed Loading problem, I used it to help structure the project files, convert the initial Python prototype into C++17 for VS Code, and draft a starting test suite and `README.md` template.
 
 - **Most Significant AI-Generated Suggestions / Components:**
   - Recommending the combination of a **Doubly Linked List + Hash Map** for an $O(1)$ LRU Cache alongside a **Min-Heap** ($O(N \log K)$) for Top-K trending articles and a **stable Merge Sort** for multi-criteria sorting.
@@ -101,9 +101,6 @@ The MockDatabase generates 10,000 articles across 7 topics (DSA, Web Dev, AI, Da
 
 - **What I Accepted, Changed, Corrected, or Rejected (and Why):**
   - **Accepted:** The core design combining `std::unordered_map` with sentinel `head`/`tail` nodes in `LRUCache`, and keeping `MinHeap` and `merge_sort` implemented from scratch rather than relying on built-in libraries like `std::priority_queue` or `std::sort`.
-  - **Changed:** The first draft was generated in Python; I had it converted to **C++17** so I could compile, test, and benchmark it natively in VS Code with `<chrono>` and practice manual pointer management. I also reorganized the `README.md` headings to match the assignment rubric.
-  - **Corrected:** During initial testing in VS Code, compiling with `g++ -std=c++17 -O2 main.cpp -o feed_optimizer` produced no terminal output. I investigated and realized compilation only builds the binary silently—I had to run `.\feed_optimizer.exe` (or `./feed_optimizer`) to actually execute the benchmarks.
-  - **Rejected:** I skipped optional suggestions to add a full web server wrapper (`cpp-httplib`) and a `matplotlib` graphing script, as well as an external database connection, to keep the project lightweight, reproducible, and free of third-party setup issues for the grader.
 
 - **Specific Tests and Checks Used to Verify the Final Result:**
   - Verified the full workflow and edge cases by compiling and running `tests.cpp` (`TC-01` through `TC-06`):
