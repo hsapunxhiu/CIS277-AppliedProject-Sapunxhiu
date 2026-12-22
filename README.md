@@ -73,17 +73,17 @@ The MockDatabase generates 10,000 articles across 7 topics (DSA, Web Dev, AI, Da
 
 ## Complexity, Tradeoffs, and Limitations
 
-# Complexities
+### Complexities
 - Operation LRU Cache get / put: Time complexity of $O(1)$, Space Complexity of $O(C)$, where C is the cache capacity
 - Top-K Trending (MinHeap): Time complexity of $O(N \log K)$, Space Complexity of $O(K)$
 - Full Feed Sort (merge_sort): Time complexity of $O(N \log N)$, Space Complexity of $O(N)$
   
-# Tradeoffs
+### Tradeoffs
 - Memory vs. Speed: The LRU cache trades extra RAM (storing both hash map entries and linked list nodes) for $O(1)$ lookup and eviction speed.
 - Partial vs. Full Ordering: The MinHeap is much faster than merge_sort when $K \ll N$, but it only retrieves the Top-K items rather than sorting the entire archive.
 - Merge Sort vs. In-Place Sorts: merge_sort uses $O(N)$ auxiliary memory during merging, chosen intentionally over Quick Sort to guarantee $O(N \log N)$ worst-case time and stability on ties.
 
-# Limitations:
+### Limitations:
 - In-memory only: Cache contents are lost when the program terminates and are not persisted to disk.
 - Single-threaded: Not yet thread-safe for concurrent web requests without adding mutex locks.
 - Simulated database: Uses MockDatabase with an artificial 10ms sleep rather than a live SQL/NoSQL database connection.
