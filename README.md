@@ -1,6 +1,4 @@
-# CIS277-AppliedProject-Sapunxhiu
-
-# Blog Feed Optimizer & LRU Cache (C++17)
+# Blog Feed Optimizer
 
 ## Project Overview and Chosen Pathway
 Earlier in the year I began designing a blog website for a friend of mine but was having trouble with the database aspect, where articles would be saved and how they would be loaded onto the user interface. Lots of content-heavy websites like  blogs, forums, and news outlets—often suffer from **database bloat and slow feed loading**. Every time a user requests a popular article or loads a "Trending" page, querying a massive database from scratch and sorting tens of thousands of entries creates severe performance bottlenecks. I wanted to use the concepts learned in this course to address this issue.
